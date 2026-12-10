@@ -135,6 +135,6 @@ class Tao {
   }
 
   String toFullString() {
-    return '道歷${getYearInChinese()}年，天運${_lunar!.getYearInGanZhi()}年，${_lunar!.getMonthInGanZhi()}月，${_lunar!.getDayInGanZhi()}日。${getMonthInChinese()}月${getDayInChinese()}日，${_lunar!.getTimeZhi()}時。';
+    return '道曆${getYearInChinese()}年，天運${_lunar!.getYearInGanZhi()}年，${_lunar!.getMonthInGanZhi()}月，${_lunar!.getDayInGanZhi()}日。${getMonthInChinese()}月${getDayInChinese()}日，${_lunar!.getTimeZhi()}時。';
   }
 }

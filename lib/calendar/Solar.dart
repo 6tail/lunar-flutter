@@ -36,10 +36,6 @@ class Solar {
     if (day < 1) {
       throw 'wrong day $day';
     }
-    int days = SolarUtil.getDaysOfMonth(year, month);
-    if (day > days) {
-      throw 'only $days days in solar year $year month $month';
-    }
     if (hour < 0 || hour > 23) {
       throw 'wrong hour $hour';
     }
@@ -48,6 +44,12 @@ class Solar {
     }
     if (second < 0 || second > 59) {
       throw 'wrong second $second';
+    }
+    if (1582 != year || 10 != month) {
+      int days = SolarUtil.getDaysOfMonth(year, month);
+      if (day > days) {
+        throw 'only $days days in solar year $year month $month';
+      }
     }
     _year = year;
     _month = month;

@@ -280,7 +280,11 @@ class SolarUtil {
   /// @param start 星期几作为一周的开始，1234560分别代表星期一至星期天
   /// @return 周数
   static int getWeeksOfMonth(int year, int month, int start) {
-    return ((getDaysOfMonth(year, month) + Solar.fromYmd(year, month, 1).getWeek() - start) * 1.0 / WEEK.length).ceil();
+    int offset = Solar.fromYmd(year, month, 1).getWeek() - start;
+    if (offset < 0) {
+      offset += 7;
+    }
+    return ((getDaysOfMonth(year, month) + offset) * 1.0 / WEEK.length).ceil();
   }
 
   /// 获取两个日期之间相差的天数（如果日期a比日期b小，天数为正，如果日期a比日期b大，天数为负）

@@ -5,7 +5,7 @@ void main() {
   test('道历', () {
     Tao tao = Tao.fromLunar(Lunar.fromYmdHms(2021, 10, 17, 18, 0, 0));
     expect(tao.toString(), '四七一八年十月十七');
-    expect(tao.toFullString(), '道歷四七一八年，天運辛丑年，己亥月，癸酉日。十月十七日，酉時。');
+    expect(tao.toFullString(), '道曆四七一八年，天運辛丑年，己亥月，癸酉日。十月十七日，酉時。');
   });
 
   test('道历1', () {
