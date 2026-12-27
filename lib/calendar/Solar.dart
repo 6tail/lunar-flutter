@@ -113,7 +113,13 @@ class Solar {
     }
     if (hour > 23) {
       hour -= 24;
-      day += 1;
+      var solar = Solar.fromYmdHms(year, month, day, hour, minute, second).nextDay(1);
+      year = solar._year;
+      month = solar._month;
+      day = solar._day;
+      hour = solar._hour;
+      minute = solar._minute;
+      second = solar._second;
     }
 
     _year = year;
