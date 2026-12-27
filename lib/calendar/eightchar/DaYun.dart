@@ -72,9 +72,9 @@ class DaYun {
     return LunarUtil.JIA_ZI[offset];
   }
 
-  String getXun() => LunarUtil.getXun(getGanZhi());
+  String getXun() => _index < 1 ? '' : LunarUtil.getXun(getGanZhi());
 
-  String getXunKong() => LunarUtil.getXunKong(getGanZhi());
+  String getXunKong() => _index < 1 ? '' : LunarUtil.getXunKong(getGanZhi());
 
   /// 获取10轮流年
   List<LiuNian> getLiuNian() {

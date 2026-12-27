@@ -555,11 +555,17 @@ class Solar {
     if (_month == 5 && _day == 1) {
       return 3;
     }
+    if (_year >= 2025 && _month == 5 && _day == 2) {
+      return 3;
+    }
     // 国庆
     if (_month == 10 && _day >= 1 && _day <= 3) {
       return 3;
     }
     Lunar lunar = getLunar();
+    if (_year >= 2025 && lunar.getMonth().abs() == 12 && lunar.getDay() >= 29 && lunar.getYear() != lunar.next(1).getYear()) {
+      return 3;
+    }
     // 春节
     if (lunar.getMonth() == 1 && lunar.getDay() >= 1 && lunar.getDay() <= 3) {
       return 3;

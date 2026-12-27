@@ -156,4 +156,16 @@ void main() {
     expect(solar.nextYear(2).toYmd(), '2025-08-31');
   });
 
+  test('28', () {
+    expect(Solar.fromYmd(2025, 1, 28).getSalaryRate(), 3);
+    expect(Solar.fromYmd(2026, 2, 16).getSalaryRate(), 3);
+    expect(Solar.fromYmd(2025, 5, 2).getSalaryRate(), 3);
+    expect(Solar.fromYmd(2026, 5, 2).getSalaryRate(), 3);
+    expect(Solar.fromYmd(2026, 2, 15).getSalaryRate(), 2);
+    expect(Solar.fromYmd(2026, 2, 20).getSalaryRate(), 2);
+    expect(Solar.fromYmd(2026, 5, 3).getSalaryRate(), 2);
+    expect(Solar.fromYmd(2024, 2, 9).getSalaryRate(), 1);
+    expect(Solar.fromYmd(2024, 5, 2).getSalaryRate(), 2);
+  });
+
 }

@@ -60,4 +60,15 @@ void main() {
     Yun yun = eightChar.getYun(0, 2);
     expect(yun.getStartSolar().toYmd(), '2020-03-21');
   });
+
+  test('test7', () {
+    Solar solar = Solar.fromYmdHms(2018, 6, 11, 9, 30, 0);
+    var daYun = solar.getLunar().getEightChar().getYun(0, 2).getDaYun();
+    expect(daYun[0].getGanZhi(), '');
+    expect(daYun[0].getXun(), '');
+    expect(daYun[0].getXunKong(), '');
+    expect(daYun[1].getGanZhi(), '丁巳');
+    expect(daYun[1].getXun(), '甲寅');
+    expect(daYun[1].getXunKong(), '子丑');
+  });
 }

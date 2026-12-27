@@ -106,6 +106,8 @@ class LunarTime {
     if (solarYmd.compareTo(jieQi['冬至']!.toYmd()) >= 0 &&
         solarYmd.compareTo(jieQi['夏至']!.toYmd()) < 0) {
       asc = true;
+    } else if (solarYmd.compareTo(jieQi['DONG_ZHI']!.toYmd()) >= 0) {
+      asc = true;
     }
     int start = asc ? 7 : 3;
     String dayZhi = _lunar!.getDayZhi();
