@@ -71,7 +71,8 @@ class SolarWeek {
               week = SolarWeek.fromYmd(lastDay.getYear(), lastDay.getMonth(), lastDay.getDay(), _start);
               weekMonth = week.getMonth();
             } else {
-              solar = Solar.fromYmd(week.getYear(), week.getMonth(), SolarUtil.getDaysOfMonth(week.getYear(), week.getMonth()));
+              int days = SolarUtil.getDaysOfMonth(week.getYear(), week.getMonth());
+              solar = Solar.fromYmd(week.getYear(), week.getMonth(), 1).next(days - 1);
               week = SolarWeek.fromYmd(solar.getYear(), solar.getMonth(), solar.getDay(), _start);
             }
           }
@@ -132,7 +133,11 @@ class SolarWeek {
     if (offset < 0) {
       offset += 7;
     }
-    return ((_day + offset) / 7.0).ceil();
+    int day = _day;
+    if (1582 == _year && 10 == _month && day >= 15) {
+      day -= 10;
+    }
+    return ((day + offset) / 7.0).ceil();
   }
 
   int getIndexInYear() {

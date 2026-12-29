@@ -41,13 +41,9 @@ class SolarMonth {
   List<SolarWeek> getWeeks(int start) {
     List<SolarWeek> l = <SolarWeek>[];
     SolarWeek week = SolarWeek.fromYmd(_year, _month, 1, start);
-    while (true) {
+    while (week.getYear() == _year && week.getMonth() == _month) {
       l.add(week);
-      week = week.next(1, false);
-      Solar firstDay = week.getFirstDay();
-      if (firstDay.getYear() > _year || firstDay.getMonth() > _month) {
-        break;
-      }
+      week = week.next(1, true);
     }
     return l;
   }

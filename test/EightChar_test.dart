@@ -435,4 +435,18 @@ void main() {
     expect(actual, expected);
   });
 
+  test('11', () {
+    List<String> convert(String ganZhi, int sect) {
+      List<String> parts = ganZhi.split(' ');
+      return Solar.fromBaZi(parts[0], parts[1], parts[2], parts[3], sect: sect, baseYear: 2000)
+          .map((solar) => solar.toYmdHms())
+          .toList();
+    }
+
+    expect(convert('乙未 戊寅 辛巳 戊子', 2), ['2015-03-06 00:00:00']);
+    expect(convert('乙未 庚辰 壬午 壬寅', 1), ['2015-05-06 03:00:00']);
+    expect(convert('乙未 庚辰 壬午 壬寅', 2), ['2015-05-06 03:00:00']);
+    expect(convert('乙未 辛巳 壬午 壬寅', 2), ['2015-05-06 04:00:00']);
+  });
+
 }
